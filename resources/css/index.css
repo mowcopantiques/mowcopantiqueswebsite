@@ -1,3 +1,4 @@
+
 .macondo-regular {
   font-family: "Macondo", cursive;
   font-weight: 400;
@@ -8,21 +9,19 @@ body {
     display: flex;
     flex-direction: column;
     background-color: #E7CFB4;
-    justify-content: center; /* Horizontal centering */
-    align-items: center;     /* Vertical centering */
+    align-items: center;
     margin: 0;
+    min-height: 100vh;
 }
 
 .topContainer {
-    margin-top: 50px;
-    width: fit-content;
+    box-sizing: border-box;
+    width: min(90%, 800px);
+    margin-top: clamp(16px, 5vw, 50px);
     background-color: #FFF8Ef;
     border: 5px solid #84240c;
     border-radius: 8px;
-    padding-top: 15px;
-    padding-bottom: 15px;
-    padding-left: 10vw;
-    padding-right: 10vw;
+    padding: 15px clamp(16px, 5vw, 72px);
 }
 
 nav {
@@ -39,53 +38,59 @@ a:visited {
 
 h1 {
     font-family: 'Macondo', cursive;
-    font-size: 3em;
+    font-size: clamp(2rem, 8vw, 3em);
     color: #84240C;
+    text-align: center;
  }
 
 .footer-content {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width : 100%;
+    box-sizing: border-box;
+    width: 100%;
     text-align: center;
-    margin-top: 5px;
+    margin-top: 16px;
+    padding: 8px 16px;
     color: #563232;
 }
 
-.galleryContainer{
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 25px;
-  width: 90%;
-  margin: 20px auto;
+.galleryContainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 2vw, 25px);
+    width: min(90%, 1100px);
+    margin: 20px auto;
 }
 
 .galleryContainer img {
-  width: 33.33%;
-  height: 350px;
-  object-fit: cover;
-  border: 4px solid #8b2500;
-  border-radius: 6px;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 4px solid #8b2500;
+    border-radius: 6px;
 }
 
 .biography {
     margin-top: 10px;
-    width: fit-content;
+    box-sizing: border-box;
+    width: min(90%, 900px);
     background-color: #FFF8Ef;
     border: 5px solid #84240c;
     border-radius: 8px;
-    padding-top: 15px;
-    padding-bottom: 15px;
-    padding-left: 7vw;
-    padding-right: 7vw;
+    padding: 15px clamp(16px, 5vw, 72px);
 }
 
-@media (max-width: 600px) {
-    .topContainer {
-        padding-left: 5vw;
-        padding-right: 5vw;
+@media (max-width: 700px) {
+    .galleryContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .galleryContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .biography ul {
+        padding-left: 20px;
     }
 }
